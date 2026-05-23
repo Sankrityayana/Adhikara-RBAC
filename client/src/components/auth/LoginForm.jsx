@@ -1,16 +1,20 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Shield, Mail, Lock, Eye, EyeOff, Loader2, Building2 } from 'lucide-react';
+import { Shield, Mail, Lock, Eye, EyeOff, Loader2, Building2, User } from 'lucide-react';
+import { toast } from 'react-hot-toast';
 import useAuthStore from '../../stores/authStore';
 import './LoginForm.css';
 
 function LoginForm() {
   const navigate = useNavigate();
-  const { login, isLoading, error, clearError } = useAuthStore();
+  const { login, register, isLoading, error, clearError } = useAuthStore();
+  const [isLogin, setIsLogin] = useState(true);
   const [form, setForm] = useState({
     email: '',
     password: '',
     tenantSlug: '',
+    firstName: '',
+    lastName: '',
     rememberMe: false,
   });
   const [showPassword, setShowPassword] = useState(false);
@@ -27,13 +31,51 @@ function LoginForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    try {
-      await login(form.email, form.password, form.tenantSlug);
-      navigate('/dashboard', { replace: true });
-    } catch {
-      setShakeError(true);
-      setTimeout(() => setShakeError(false), 600);
+    if (isLogin) {
+      try {
+        await login(form.email, form.password, form.tenantSlug);
+        toast.success('Successfully signed in!');
+        navigate('/dashboard', { replace: true });
+      } catch {
+        setShakeError(true);
+        setTimeout(() => setShakeError(false), 600);
+      }
+    } else {
+      // Validate signup fields
+      if (!form.tenantSlug || !form.firstName || !form.lastName || !form.email || !form.password) {
+        toast.error('All fields are required');
+        setShakeError(true);
+        setTimeout(() => setShakeError(false), 600);
+        return;
+      }
+      try {
+        await register({
+          email: form.email,
+          password: form.password,
+          firstName: form.firstName,
+          lastName: form.lastName,
+          tenantSlug: form.tenantSlug,
+        });
+        toast.success('Account created successfully! Please sign in.');
+        setIsLogin(true);
+        // Clear password and personal details but keep slug and email
+        setForm((prev) => ({
+          ...prev,
+          password: '',
+          firstName: '',
+          lastName: '',
+        }));
+      } catch {
+        setShakeError(true);
+        setTimeout(() => setShakeError(false), 600);
+      }
     }
+  };
+
+  const toggleMode = (e) => {
+    e.preventDefault();
+    setIsLogin(!isLogin);
+    clearError();
   };
 
   return (
@@ -53,8 +95,12 @@ function LoginForm() {
             </div>
             <div className="login-logo__glow" />
           </div>
-          <h1 className="login-card__title">Adhikara</h1>
-          <p className="login-card__subtitle">Enterprise Access Control</p>
+          <h1 className="login-card__title">
+            {isLogin ? 'Adhikara' : 'Create Account'}
+          </h1>
+          <p className="login-card__subtitle">
+            {isLogin ? 'Enterprise Access Control' : 'Get started with Adhikara'}
+          </p>
         </div>
 
         {error && (
@@ -76,11 +122,52 @@ function LoginForm() {
                 placeholder="your-org"
                 value={form.tenantSlug}
                 onChange={handleChange}
+                required
                 autoComplete="organization"
               />
-              <span className="login-tenant-suffix">.sentinel.dev</span>
+              <span className="login-tenant-suffix">.adhikara.dev</span>
             </div>
           </div>
+
+          {!isLogin && (
+            <>
+              <div className="input-group">
+                <label htmlFor="signup-firstname">First Name</label>
+                <div className="input-wrapper">
+                  <User size={18} className="input-icon" />
+                  <input
+                    type="text"
+                    id="signup-firstname"
+                    name="firstName"
+                    className="input"
+                    placeholder="John"
+                    value={form.firstName}
+                    onChange={handleChange}
+                    required
+                    autoComplete="given-name"
+                  />
+                </div>
+              </div>
+
+              <div className="input-group">
+                <label htmlFor="signup-lastname">Last Name</label>
+                <div className="input-wrapper">
+                  <User size={18} className="input-icon" />
+                  <input
+                    type="text"
+                    id="signup-lastname"
+                    name="lastName"
+                    className="input"
+                    placeholder="Doe"
+                    value={form.lastName}
+                    onChange={handleChange}
+                    required
+                    autoComplete="family-name"
+                  />
+                </div>
+              </div>
+            </>
+          )}
 
           <div className="input-group">
             <label htmlFor="login-email">Email Address</label>
@@ -109,11 +196,11 @@ function LoginForm() {
                 id="login-password"
                 name="password"
                 className="input"
-                placeholder="Enter your password"
+                placeholder={isLogin ? 'Enter your password' : 'Min. 8 characters'}
                 value={form.password}
                 onChange={handleChange}
                 required
-                autoComplete="current-password"
+                autoComplete={isLogin ? 'current-password' : 'new-password'}
               />
               <button
                 type="button"
@@ -128,22 +215,24 @@ function LoginForm() {
             </div>
           </div>
 
-          <div className="login-options">
-            <label className="checkbox-wrapper" htmlFor="login-remember">
-              <div
-                className={`checkbox ${form.rememberMe ? 'checked' : ''}`}
-                onClick={() => setForm((p) => ({ ...p, rememberMe: !p.rememberMe }))}
-              >
-                {form.rememberMe && (
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                    <path d="M2 6L5 9L10 3" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                )}
-              </div>
-              <input type="checkbox" id="login-remember" className="sr-only" name="rememberMe" checked={form.rememberMe} onChange={handleChange} />
-              <span className="text-sm text-secondary">Remember me</span>
-            </label>
-          </div>
+          {isLogin && (
+            <div className="login-options">
+              <label className="checkbox-wrapper" htmlFor="login-remember">
+                <div
+                  className={`checkbox ${form.rememberMe ? 'checked' : ''}`}
+                  onClick={() => setForm((p) => ({ ...p, rememberMe: !p.rememberMe }))}
+                >
+                  {form.rememberMe && (
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                      <path d="M2 6L5 9L10 3" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  )}
+                </div>
+                <input type="checkbox" id="login-remember" className="sr-only" name="rememberMe" checked={form.rememberMe} onChange={handleChange} />
+                <span className="text-sm text-secondary">Remember me</span>
+              </label>
+            </div>
+          )}
 
           <button
             type="submit"
@@ -154,18 +243,31 @@ function LoginForm() {
             {isLoading ? (
               <>
                 <Loader2 size={18} className="login-spinner" />
-                Signing in...
+                {isLogin ? 'Signing in...' : 'Creating account...'}
               </>
             ) : (
-              'Sign In'
+              isLogin ? 'Sign In' : 'Sign Up'
             )}
           </button>
         </form>
 
         <div className="login-card__footer">
           <p className="text-sm text-secondary">
-            Don't have an account?{' '}
-            <a href="#" className="login-contact-link">Contact your admin</a>
+            {isLogin ? (
+              <>
+                Don't have an account?{' '}
+                <a href="#" className="login-contact-link" onClick={toggleMode}>
+                  Register / Sign Up
+                </a>
+              </>
+            ) : (
+              <>
+                Already have an account?{' '}
+                <a href="#" className="login-contact-link" onClick={toggleMode}>
+                  Sign In
+                </a>
+              </>
+            )}
           </p>
         </div>
       </div>

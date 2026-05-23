@@ -13,23 +13,23 @@ services:
         value: 3001
       - key: DB_HOST
         fromDatabase:
-          name: sentinel-db
+          name: adhikara-db
           property: host
       - key: DB_PORT
         fromDatabase:
-          name: sentinel-db
+          name: adhikara-db
           property: port
       - key: DB_NAME
         fromDatabase:
-          name: sentinel-db
+          name: adhikara-db
           property: database
       - key: DB_USER
         fromDatabase:
-          name: sentinel-db
+          name: adhikara-db
           property: user
       - key: DB_PASSWORD
         fromDatabase:
-          name: sentinel-db
+          name: adhikara-db
           property: password
       - key: JWT_ACCESS_SECRET
         generateValue: true
@@ -57,6 +57,6 @@ services:
         destination: /index.html
 
 databases:
-  - name: sentinel-db
-    databaseName: sentinel_rbac
+  - name: adhikara-db
+    databaseName: adhikara_rbac
     plan: free

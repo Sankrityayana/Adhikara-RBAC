@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/🛡️_Sentinel_RBAC-Enterprise_Access_Control-6366f1?style=for-the-badge&labelColor=1a1a2e" alt="Adhikara" />
+  <img src="https://img.shields.io/badge/🛡️_Adhikara_RBAC-Enterprise_Access_Control-6366f1?style=for-the-badge&labelColor=1a1a2e" alt="Adhikara" />
 </p>
 
 <h1 align="center">Adhikara</h1>
@@ -134,12 +134,12 @@ npm run dev
 
 | Email | Password | Role | Tenant |
 |-------|----------|------|--------|
-| `superadmin@acme.sentinel.dev` | `Sentinel@2025` | Super Admin | Acme Corp |
-| `admin@acme.sentinel.dev` | `Sentinel@2025` | Admin | Acme Corp |
-| `manager@acme.sentinel.dev` | `Sentinel@2025` | Manager | Acme Corp |
-| `auditor@acme.sentinel.dev` | `Sentinel@2025` | Auditor | Acme Corp |
-| `viewer@acme.sentinel.dev` | `Sentinel@2025` | Viewer | Acme Corp |
-| `admin@techstart.sentinel.dev` | `Sentinel@2025` | Admin | TechStart |
+| `superadmin@acme.adhikara.dev` | `Adhikara@2025` | Super Admin | Acme Corp |
+| `admin@acme.adhikara.dev` | `Adhikara@2025` | Admin | Acme Corp |
+| `manager@acme.adhikara.dev` | `Adhikara@2025` | Manager | Acme Corp |
+| `auditor@acme.adhikara.dev` | `Adhikara@2025` | Auditor | Acme Corp |
+| `viewer@acme.adhikara.dev` | `Adhikara@2025` | Viewer | Acme Corp |
+| `admin@techstart.adhikara.dev` | `Adhikara@2025` | Admin | TechStart |
 
 **Tenant slug for login:** `acme` or `techstart`
 

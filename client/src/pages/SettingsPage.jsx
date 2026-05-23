@@ -77,7 +77,7 @@ export default function SettingsPage() {
             </div>
             <div className="form-group">
               <label>Email</label>
-              <input className="input" value={user?.email || 'admin@acme.sentinel.dev'} disabled />
+              <input className="input" value={user?.email || 'admin@acme.adhikara.dev'} disabled />
               <small className="form-hint">Email cannot be changed</small>
             </div>
             <button type="submit" className="btn btn-primary"><Save size={16} /> Save Changes</button>

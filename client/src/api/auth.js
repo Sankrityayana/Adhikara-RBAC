@@ -8,7 +8,7 @@ export const authApi = {
     client.post('/auth/register', data),
 
   refreshToken: () => {
-    const refreshToken = localStorage.getItem('sentinel_refresh_token');
+    const refreshToken = localStorage.getItem('adhikara_refresh_token');
     return client.post('/auth/refresh', { refreshToken });
   },
 

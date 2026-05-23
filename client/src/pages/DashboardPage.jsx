@@ -145,11 +145,11 @@ export default function DashboardPage() {
           </div>
           <div className="activity-list">
             {(activity.length ? activity : [
-              { id: 1, action: 'auth.login', actor_email: 'admin@acme.sentinel.dev', created_at: new Date().toISOString(), status: 'success' },
-              { id: 2, action: 'user.create', actor_email: 'admin@acme.sentinel.dev', created_at: new Date(Date.now() - 300000).toISOString(), status: 'success' },
-              { id: 3, action: 'role.permission.add', actor_email: 'superadmin@acme.sentinel.dev', created_at: new Date(Date.now() - 900000).toISOString(), status: 'success' },
-              { id: 4, action: 'auth.login', actor_email: 'manager@acme.sentinel.dev', created_at: new Date(Date.now() - 1800000).toISOString(), status: 'failure' },
-              { id: 5, action: 'user.role.assign', actor_email: 'admin@acme.sentinel.dev', created_at: new Date(Date.now() - 3600000).toISOString(), status: 'success' },
+              { id: 1, action: 'auth.login', actor_email: 'admin@acme.adhikara.dev', created_at: new Date().toISOString(), status: 'success' },
+              { id: 2, action: 'user.create', actor_email: 'admin@acme.adhikara.dev', created_at: new Date(Date.now() - 300000).toISOString(), status: 'success' },
+              { id: 3, action: 'role.permission.add', actor_email: 'superadmin@acme.adhikara.dev', created_at: new Date(Date.now() - 900000).toISOString(), status: 'success' },
+              { id: 4, action: 'auth.login', actor_email: 'manager@acme.adhikara.dev', created_at: new Date(Date.now() - 1800000).toISOString(), status: 'failure' },
+              { id: 5, action: 'user.role.assign', actor_email: 'admin@acme.adhikara.dev', created_at: new Date(Date.now() - 3600000).toISOString(), status: 'success' },
             ]).map((item, idx) => (
               <div key={item.id || idx} className="activity-item" style={{ animationDelay: `${idx * 0.05}s` }}>
                 <div className={`activity-icon ${getActionColor(item.action)}`}>

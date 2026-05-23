@@ -3,28 +3,28 @@ version: '3.9'
 services:
   db:
     image: postgres:16-alpine
-    container_name: sentinel-db
+    container_name: adhikara-db
     restart: unless-stopped
     environment:
-      POSTGRES_DB: sentinel_rbac
-      POSTGRES_USER: sentinel
+      POSTGRES_DB: adhikara_rbac
+      POSTGRES_USER: adhikara
       POSTGRES_PASSWORD: adhikara_secure_pass_2025
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U Adhikara -d sentinel_rbac"]
+      test: ["CMD-SHELL", "pg_isready -U adhikara -d adhikara_rbac"]
       interval: 10s
       timeout: 5s
       retries: 5
 
   pgadmin:
     image: dpage/pgadmin4:latest
-    container_name: sentinel-pgadmin
+    container_name: adhikara-pgadmin
     restart: unless-stopped
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@sentinel.dev
+      PGADMIN_DEFAULT_EMAIL: admin@adhikara.dev
       PGADMIN_DEFAULT_PASSWORD: admin
     ports:
       - "5050:80"
