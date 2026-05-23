@@ -31,8 +31,61 @@ export default function DashboardPage() {
       ]);
       if (statsRes.status === 'fulfilled') setStats(statsRes.value.data?.data);
       if (activityRes.status === 'fulfilled') setActivity(activityRes.value.data?.data || []);
-      if (trendsRes.status === 'fulfilled') setTrends(trendsRes.value.data?.data || []);
-      if (securityRes.status === 'fulfilled') setSecurityEvents(securityRes.value.data?.data || []);
+      
+      if (trendsRes.status === 'fulfilled') {
+        const rawTrends = trendsRes.value.data?.data || [];
+        const formattedTrends = rawTrends.map(item => {
+          let dayLabel = '';
+          try {
+            const date = new Date(item.date);
+            dayLabel = date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+          } catch (e) {
+            dayLabel = item.date;
+          }
+          return {
+            day: dayLabel || item.date,
+            logins: parseInt(item.count, 10) || 0
+          };
+        });
+        setTrends(formattedTrends);
+      }
+
+      if (securityRes.status === 'fulfilled') {
+        const rawEvents = securityRes.value.data?.data || [];
+        const formattedEvents = rawEvents.map(event => {
+          let type = 'Security Alert';
+          let description = `Audit failure event in ${event.resource_type || 'system'}`;
+          let severity = 'warning';
+
+          if (event.action === 'user.login') {
+            type = 'Failed Login Attempt';
+            let details = {};
+            try {
+              details = typeof event.details === 'string' ? JSON.parse(event.details) : event.details;
+            } catch (e) {}
+            const attemptsInfo = details?.attempts ? ` (${details.attempts} attempts)` : '';
+            description = `Failed login attempt for ${event.actor_email || 'unknown'}${attemptsInfo} from IP ${event.ip_address || 'unknown'}`;
+            severity = 'danger';
+          } else if (event.action === 'user.register' && event.status === 'failure') {
+            type = 'Failed Registration';
+            description = `Failed registration attempt for ${event.actor_email || 'unknown'}`;
+            severity = 'warning';
+          } else if (event.status === 'failure') {
+            type = 'Permission Denied';
+            description = `Failed action '${event.action}' on ${event.resource_type || 'resource'} from IP ${event.ip_address || 'unknown'}`;
+            severity = 'danger';
+          }
+
+          return {
+            id: event.id,
+            type,
+            description,
+            severity,
+            created_at: event.created_at
+          };
+        });
+        setSecurityEvents(formattedEvents);
+      }
     } catch (err) {
       console.error('Dashboard load error:', err);
     } finally {
