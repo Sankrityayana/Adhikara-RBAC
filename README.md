@@ -140,6 +140,7 @@ npm run dev
 | `auditor@acme.adhikara.dev` | `Adhikara@2025` | Auditor | Acme Corp |
 | `viewer@acme.adhikara.dev` | `Adhikara@2025` | Viewer | Acme Corp |
 | `admin@techstart.adhikara.dev` | `Adhikara@2025` | Admin | TechStart |
+| `developer@techstart.adhikara.dev` | `Adhikara@2025` | Member | TechStart |
 
 **Tenant slug for login:** `acme` or `techstart`
 
