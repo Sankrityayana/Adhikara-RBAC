@@ -1,0 +1,62 @@
+services:
+  - type: web
+    name: adhikara-api
+    runtime: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run db:migrate && npm run db:seed && node src/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: DB_HOST
+        fromDatabase:
+          name: sentinel-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: sentinel-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: sentinel-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: sentinel-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: sentinel-db
+          property: password
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: https://adhikara.vercel.app
+    rootDir: server
+
+  - type: web
+    name: adhikara-ui
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: adhikara-api
+          property: host
+    rootDir: client
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+databases:
+  - name: sentinel-db
+    databaseName: sentinel_rbac
+    plan: free

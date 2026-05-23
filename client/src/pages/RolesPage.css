@@ -1,0 +1,55 @@
+.roles-page { display: flex; flex-direction: column; gap: 20px; }
+.page-header { display: flex; align-items: center; justify-content: space-between; }
+.page-header h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 4px; }
+.header-actions { display: flex; align-items: center; gap: 12px; }
+
+.view-toggle {
+  display: flex; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-color);
+  background: hsla(230, 25%, 14%, 0.6);
+}
+.toggle-btn {
+  padding: 8px 16px; border: none; background: none; color: var(--text-secondary);
+  font-size: 0.82rem; font-weight: 500; cursor: pointer; transition: all 0.2s;
+}
+.toggle-btn.active { background: var(--primary); color: white; }
+.toggle-btn:hover:not(.active) { color: var(--text-primary); }
+
+.roles-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;
+}
+
+.role-card {
+  padding: 24px; cursor: pointer; transition: all 0.3s ease;
+  border-left: 3px solid var(--role-color, var(--primary));
+  animation: fadeIn 0.4s ease both;
+}
+.role-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px hsla(230, 80%, 10%, 0.5); }
+.role-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+.role-card-icon { color: var(--role-color); }
+.role-card-badges { display: flex; gap: 4px; }
+.role-card-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 6px; }
+.role-card-desc { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.5; }
+.role-card-stats { display: flex; gap: 16px; margin-bottom: 12px; }
+.role-stat { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-secondary); }
+.role-parent { font-size: 0.78rem; color: var(--text-tertiary); display: flex; align-items: center; gap: 4px; margin-bottom: 12px; }
+.role-card-actions { display: flex; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 12px; }
+.btn-xs { padding: 4px 10px; font-size: 0.78rem; }
+.btn-xs.danger { color: var(--danger); }
+
+/* Hierarchy Tree */
+.hierarchy-card { padding: 24px; }
+.hierarchy-tree { padding-left: 8px; }
+.tree-node { margin-bottom: 4px; }
+.tree-item { position: relative; display: flex; align-items: flex-start; }
+.tree-connector { position: absolute; left: -20px; top: 0; bottom: 0; width: 20px; border-left: 2px solid var(--border-color); border-bottom: 2px solid var(--border-color); border-bottom-left-radius: 8px; height: 24px; }
+.tree-card {
+  flex: 1; padding: 14px 18px; border-radius: 10px; border-left: 3px solid var(--primary);
+  background: hsla(230, 25%, 16%, 0.5); border: 1px solid var(--border-color);
+  margin-bottom: 8px; transition: all 0.2s;
+}
+.tree-card:hover { background: hsla(230, 25%, 18%, 0.6); }
+.tree-card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.tree-role-name { font-weight: 600; font-size: 0.92rem; }
+.tree-role-desc { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 6px; }
+.tree-role-meta { display: flex; gap: 12px; font-size: 0.75rem; color: var(--text-tertiary); }
+.tree-role-meta span { display: flex; align-items: center; gap: 4px; }

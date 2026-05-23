@@ -1,0 +1,25 @@
+.modal-content--sm {
+  max-width: 400px;
+}
+
+.modal-content--md {
+  max-width: 520px;
+}
+
+.modal-content--lg {
+  max-width: 700px;
+}
+
+.modal-content--xl {
+  max-width: 900px;
+}
+
+.modal-close {
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.modal-close:hover {
+  color: var(--text-primary);
+}

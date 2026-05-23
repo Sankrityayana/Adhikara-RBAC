@@ -1,0 +1,107 @@
+.dt-container {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  overflow: hidden;
+}
+
+.dt-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dt-table th {
+  padding: 14px 16px;
+  font-size: var(--font-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  text-align: left;
+  border-bottom: 1px solid var(--surface-border);
+  background: hsla(230, 20%, 12%, 0.9);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.dt-th--sortable {
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.dt-th--sortable:hover {
+  color: var(--text-primary);
+}
+
+.dt-th-content {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dt-sort-icon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.dt-sort-icon--inactive {
+  opacity: 0.3;
+  color: var(--text-muted);
+}
+
+.dt-table td {
+  padding: 14px 16px;
+  font-size: var(--font-sm);
+  border-bottom: 1px solid hsla(230, 40%, 30%, 0.1);
+  vertical-align: middle;
+}
+
+.dt-table tbody tr {
+  transition: background var(--transition-fast);
+  animation: fadeIn 300ms ease backwards;
+}
+
+.dt-table tbody tr:hover {
+  background: hsla(230, 40%, 30%, 0.1);
+}
+
+.dt-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dt-row--clickable {
+  cursor: pointer;
+}
+
+.dt-row--clickable:hover {
+  background: hsla(230, 40%, 30%, 0.15) !important;
+}
+
+.dt-skeleton-row td {
+  padding: 18px 16px;
+}
+
+.dt-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16) var(--space-8);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  backdrop-filter: var(--glass-blur);
+}
+
+.dt-empty__icon {
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
+  opacity: 0.5;
+}
+
+.dt-empty__text {
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+}

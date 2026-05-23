@@ -1,0 +1,54 @@
+.permissions-page { display: flex; flex-direction: column; gap: 20px; }
+.page-header { display: flex; align-items: center; justify-content: space-between; }
+.page-header h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 4px; }
+
+.matrix-card { padding: 0; overflow: hidden; }
+.matrix-wrapper { overflow-x: auto; max-height: 70vh; overflow-y: auto; }
+
+.permission-matrix { width: 100%; border-collapse: collapse; min-width: 600px; }
+
+.permission-matrix thead th {
+  padding: 14px 12px; font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--text-secondary);
+  background: hsla(230, 22%, 12%, 0.95); border-bottom: 2px solid var(--border-color);
+  position: sticky; top: 0; z-index: 10;
+}
+
+.sticky-col { position: sticky; left: 0; z-index: 5; background: var(--surface) !important; }
+.resource-header { min-width: 120px; }
+.action-header { min-width: 100px; left: 120px; }
+
+.role-header { min-width: 110px; text-align: center; }
+.role-header-content { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.role-header-name { font-size: 0.78rem; white-space: nowrap; }
+
+.matrix-row:hover { background: hsla(230, 30%, 20%, 0.2); }
+.resource-cell { padding: 12px; vertical-align: middle; border-right: 1px solid var(--border-color); font-weight: 600; }
+.action-cell {
+  padding: 10px 12px; font-size: 0.84rem; color: var(--text-primary);
+  border-right: 1px solid var(--border-color); left: 120px;
+  background: var(--surface) !important;
+}
+
+.matrix-cell {
+  text-align: center; padding: 8px; border-bottom: 1px solid hsla(230, 20%, 20%, 0.2);
+  transition: all 0.15s;
+}
+.matrix-cell.editable { cursor: pointer; }
+.matrix-cell.editable:hover { background: hsla(230, 80%, 60%, 0.08); }
+.matrix-cell.has-permission { background: hsla(160, 70%, 50%, 0.06); }
+.matrix-cell.inherited { background: hsla(35, 90%, 55%, 0.06); }
+
+.cell-content { display: flex; align-items: center; justify-content: center; }
+.check-icon { color: var(--success); }
+.inherited-icon { color: var(--warning); }
+.no-icon { color: hsla(230, 10%, 40%, 0.3); }
+
+.matrix-legend {
+  display: flex; gap: 24px; padding: 14px 20px;
+  border-top: 1px solid var(--border-color); background: hsla(230, 22%, 11%, 0.5);
+}
+.legend-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.78rem; color: var(--text-secondary);
+}

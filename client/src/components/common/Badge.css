@@ -1,0 +1,24 @@
+/* Badge base styles are in index.css, this file adds glow effects */
+.badge {
+  transition: all var(--transition-fast);
+}
+
+.badge--primary:hover {
+  box-shadow: 0 0 12px hsla(230, 80%, 60%, 0.25);
+}
+
+.badge--success:hover {
+  box-shadow: 0 0 12px hsla(160, 70%, 50%, 0.25);
+}
+
+.badge--warning:hover {
+  box-shadow: 0 0 12px hsla(35, 90%, 55%, 0.25);
+}
+
+.badge--danger:hover {
+  box-shadow: 0 0 12px hsla(0, 75%, 55%, 0.25);
+}
+
+.badge--info:hover {
+  box-shadow: 0 0 12px hsla(200, 80%, 55%, 0.25);
+}
