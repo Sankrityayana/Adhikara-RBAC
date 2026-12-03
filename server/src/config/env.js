@@ -27,13 +27,13 @@ const config = {
     port: parseInt(process.env.DB_PORT, 10) || 5432,
     name: process.env.DB_NAME || 'adhikara_rbac',
     user: process.env.DB_USER || 'adhikara',
-    password: process.env.DB_PASSWORD || 'adhikara_secure_pass_2025',
+    password: process.env.DB_PASSWORD || (process.env.NODE_ENV === 'production' ? '' : 'adhikara_secure_pass_2025'),
   },
 
   /** JWT configuration */
   jwt: {
-    accessSecret: process.env.JWT_ACCESS_SECRET || 'default-access-secret-change-me-in-production-32',
-    refreshSecret: process.env.JWT_REFRESH_SECRET || 'default-refresh-secret-change-me-in-production-32',
+    accessSecret: process.env.JWT_ACCESS_SECRET || (process.env.NODE_ENV === 'production' ? '' : 'local-development-access-secret-only'),
+    refreshSecret: process.env.JWT_REFRESH_SECRET || (process.env.NODE_ENV === 'production' ? '' : 'local-development-refresh-secret-only'),
     accessExpiry: process.env.JWT_ACCESS_EXPIRY || '15m',
     refreshExpiry: process.env.JWT_REFRESH_EXPIRY || '7d',
   },
@@ -48,7 +48,7 @@ const config = {
   },
 
   /** Logging level */
-  logLevel: process.env.LOG_LEVEL || 'debug',
+  logLevel: process.env.LOG_LEVEL || (process.env.NODE_ENV === 'production' ? 'info' : 'debug'),
 
   /** CORS allowed origin(s) */
   corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173',
@@ -61,13 +61,23 @@ const requiredEnvVars = [
 ];
 
 const missing = requiredEnvVars
-  .filter(({ value }) => !value || value.length < 16)
+  .filter(({ value }) => !value || value.length < 32)
   .map(({ key }) => key);
 
 if (config.nodeEnv === 'production' && missing.length > 0) {
   throw new Error(
-    `Missing or insecure environment variables in production: ${missing.join(', ')}. Each secret must be ≥ 16 characters.`
+    `Missing or insecure environment variables in production: ${missing.join(', ')}. Each secret must be at least 32 characters.`
   );
+}
+
+if (config.nodeEnv === 'production') {
+  const missingDatabaseConfig = !config.db.connectionString && (!process.env.DB_HOST || !process.env.DB_NAME || !process.env.DB_USER || !process.env.DB_PASSWORD);
+  if (missingDatabaseConfig) {
+    throw new Error('Production requires DATABASE_URL or explicit DB_HOST, DB_NAME, DB_USER, and DB_PASSWORD values.');
+  }
+  if (!process.env.CORS_ORIGIN) {
+    throw new Error('CORS_ORIGIN must be explicitly configured in production.');
+  }
 }
 
 export default config;
