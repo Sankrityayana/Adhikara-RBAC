@@ -13,7 +13,7 @@ const { Pool } = pg;
 const poolConfig = config.db.connectionString
   ? {
       connectionString: config.db.connectionString,
-      ssl: { rejectUnauthorized: false }, // Required for Supabase / cloud providers
+      ssl: { rejectUnauthorized: true }, // Verify the database server certificate
       max: 20,
       idleTimeoutMillis: 30000,
       connectionTimeoutMillis: 5000,
